@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f1d">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="SAGARA — Satuan Siaga Kebakaran Bersama. Media informasi dan edukasi kesiapsiagaan masyarakat terhadap risiko kebakaran.">
+  <title>SAGARA | Warga Siaga, Api Terkendali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="splash-open" data-theme="night">
+
+  <div class="app-splash" id="appSplash">
+    <div class="splash-card">
+      <div class="splash-top">
+        <span class="app-pill">PROGRAM PEMBERDAYAAN MASYARAKAT</span>
+        <div class="theme-switch-group" aria-label="Pilihan tema">
+          <button class="theme-switch" type="button" data-theme-set="day">Pagi</button>
+          <button class="theme-switch" type="button" data-theme-set="sunset">Sore</button>
+          <button class="theme-switch" type="button" data-theme-set="night">Malam</button>
+        </div>
+      </div>
+
+      <p class="splash-kicker">SAGARA</p>
+      <h1>SAGARA</h1>
+      <p class="splash-desc">Satuan Siaga Kebakaran Bersama</p>
+      <p class="splash-motto">Warga Siaga, Api Terkendali</p>
+
+      <div class="splash-actions">
+        <button class="btn btn-primary" type="button" id="enterAppBtn">Jelajahi Website <span>→</span></button>
+        <button class="btn btn-outline" type="button" id="enterProgramBtn">Kenali Program</button>
+      </div>
+
+      <p class="splash-foot">Membangun masyarakat yang tanggap dan peduli terhadap risiko kebakaran.</p>
+    </div>
+
+    <div class="splash-decoration splash-decoration-one"></div>
+    <div class="splash-decoration splash-decoration-two"></div>
+  </div>
+
+  <section class="welcome-screen" id="welcomeScreen" aria-hidden="true">
+    <div class="welcome-sky"></div>
+    <div class="welcome-sun"></div>
+    <div class="welcome-cloud welcome-cloud-one"></div>
+    <div class="welcome-cloud welcome-cloud-two"></div>
+    <div class="welcome-stars"></div>
+    <div class="welcome-hill hill-back"></div>
+    <div class="welcome-hill hill-front"></div>
+
+    <div class="welcome-card">
+      <nav class="welcome-nav" aria-label="Navigasi halaman sambutan">
+        <div class="welcome-brand">SAGARA</div>
+        <div class="theme-switch-group" aria-label="Pilihan tema">
+          <button class="theme-switch" type="button" data-theme-set="day">Pagi</button>
+          <button class="theme-switch" type="button" data-theme-set="sunset">Sore</button>
+          <button class="theme-switch" type="button" data-theme-set="night">Malam</button>
+        </div>
+      </nav>
+
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-orbit"></div>
+        <div class="art-cloud"></div>
+        <div class="art-building"></div>
+        <div class="art-tree"></div>
+        <div class="art-firetruck"></div>
+        <div class="art-spark"></div>
+        <div class="art-waterdrop"></div>
+      </div>
+
+      <div class="welcome-copy">
+        <span class="section-eyebrow">SELAMAT DATANG DI WEBSITE SAGARA</span>
+        <h1>Warga Siaga,<br><span>Api Terkendali.</span></h1>
+        <p>Website ini hadir untuk mengenalkan upaya pemberdayaan masyarakat dalam membangun kesiapsiagaan, kepedulian, dan kemampuan menghadapi risiko kebakaran berbasis informasi digital.</p>
+
+        <div class="welcome-highlights">
+          <span>EDUKASI</span>
+          <span>KESIAPSIAGAAN</span>
+          <span>KOLABORASI</span>
+        </div>
+
+        <button class="welcome-start" type="button" id="startSagaraBtn">Mulai Menjelajahi <span>→</span></button>
+        <button class="welcome-back" type="button" id="backToSplashBtn">Kembali</button>
+      </div>
+
+      <p class="welcome-foot">Satuan Siaga Kebakaran Bersama</p>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell">
+    <header class="app-header">
+      <div class="header-inner">
+        <button class="brand-btn" type="button" id="openSplashBtn" aria-label="Kembali ke halaman awal SAGARA">
+          <span class="brand-text">SAGARA<small>Warga Siaga, Api Terkendali</small></span>
+        </button>
+
+        <nav class="desktop-tabs" aria-label="Navigasi utama">
+          <button class="tab-btn is-active" type="button" data-view-target="beranda"><span class="nav-label">Beranda</span></button>
+          <button class="tab-btn" type="button" data-view-target="tentang"><span class="nav-label">Tentang</span></button>
+          <button class="tab-btn" type="button" data-view-target="strategi"><span class="nav-label">Strategi</span></button>
+          <button class="tab-btn" type="button" data-view-target="relawan"><span class="nav-label">Relawan</span></button>
+          <button class="tab-btn" type="button" data-view-target="simulasi"><span class="nav-label">Edukasi & Simulasi</span></button>
+          <button class="tab-btn" type="button" data-view-target="kolaborasi"><span class="nav-label">Kolaborasi</span></button>
+          <button class="tab-btn" type="button" data-view-target="profil"><span class="nav-label">Profil Tim</span></button>
+        </nav>
+
+        <div class="header-tools" aria-label="Pilihan tema">
+          <button class="theme-switch" type="button" data-theme-set="day">Pagi</button>
+          <button class="theme-switch" type="button" data-theme-set="sunset">Sore</button>
+          <button class="theme-switch" type="button" data-theme-set="night">Malam</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main" id="mainContent">
+
+      <!-- BERANDA -->
+      <section class="app-view is-active" id="view-beranda">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="section-eyebrow">SAGARA · KESIAPSIAGAAN BERBASIS MASYARAKAT</span>
+            <h1>Membangun Desa Tangguh, <span>Mewujudkan Lingkungan Siaga.</span></h1>
+            <p>SAGARA merupakan gagasan pemberdayaan masyarakat untuk meningkatkan kesiapsiagaan dan keterlibatan warga dalam upaya pencegahan serta penanganan kebakaran.</p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-view-target="tentang">Kenali SAGARA <span>→</span></button>
+              <button class="btn btn-light" type="button" data-view-target="simulasi">Lihat Simulasi</button>
+            </div>
+
+            <div class="hero-caption"><span class="pulse-dot"></span> Berawal dari kepedulian, bergerak melalui kolaborasi.</div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-sun"></div>
+            <div class="hero-cloud cloud-a"></div>
+            <div class="hero-cloud cloud-b"></div>
+            <div class="hero-hill hill-a"></div>
+            <div class="hero-hill hill-b"></div>
+            <div class="hero-house house-a"></div>
+            <div class="hero-house house-b"></div>
+            <div class="hero-truck"></div>
+            <div class="hero-shield"></div>
+          </div>
+        </div>
+
+        <div class="quick-stats">
+          <article class="stat-card">
+            <div>
+              <strong>Pencegahan</strong>
+              <small>Membangun kesadaran warga</small>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <strong>Pemberdayaan</strong>
+              <small>Mendorong peran aktif masyarakat</small>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <strong>Kesiapsiagaan</strong>
+              <small>Meningkatkan kemampuan awal</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="content-section">
+          <div class="section-heading">
+            <span class="section-eyebrow">MENGENAL SAGARA</span>
+            <h2>Keselamatan dimulai dari lingkungan sendiri.</h2>
+            <p>Penanganan kebakaran membutuhkan kesiapan berbagai pihak, termasuk masyarakat yang berada paling dekat dengan potensi kejadian.</p>
+          </div>
+
+          <div class="cards-three">
+            <article class="info-card"><span class="card-icon">01</span><h3>Berbasis Masyarakat</h3><p>Mendorong keterlibatan warga dalam mengenali risiko dan membangun kesiapsiagaan di lingkungannya.</p></article>
+            <article class="info-card"><span class="card-icon">02</span><h3>Berorientasi Edukasi</h3><p>Memberikan pemahaman mengenai pencegahan, mitigasi, dan tindakan awal ketika terjadi kebakaran.</p></article>
+            <article class="info-card"><span class="card-icon">03</span><h3>Menguatkan Kolaborasi</h3><p>Menghubungkan masyarakat, pemerintah desa, kecamatan, dan petugas pemadam kebakaran.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TENTANG -->
+      <section class="app-view" id="view-tentang">
+        <div class="view-head">
+          <span class="section-eyebrow">PROFIL PROGRAM</span>
+          <h1>Tentang <span>SAGARA</span></h1>
+          <p>Mengenal latar belakang, tujuan, dan nilai yang menjadi dasar gagasan program.</p>
+        </div>
+
+        <div class="program-intro">
+          <div class="about-panel">
+            <span class="large-icon">01</span>
+            <h2>Satuan Siaga Kebakaran Bersama</h2>
+            <p>SAGARA merupakan gagasan program pemberdayaan masyarakat sebagai upaya memperkuat penanganan, penanggulangan, dan pencegahan kebakaran di Kabupaten Majalengka. Program ini menempatkan masyarakat sebagai bagian penting dalam membangun lingkungan yang tanggap terhadap risiko kebakaran.</p>
+          </div>
+
+          <div class="about-panel about-highlight">
+            <span class="section-eyebrow">ARAH PROGRAM</span>
+            <h2>Warga Siaga, Api Terkendali</h2>
+            <p>Mendorong masyarakat agar tidak hanya memahami bahaya kebakaran, tetapi juga mampu mengenali risiko, melakukan pencegahan, dan mengetahui tindakan awal yang tepat.</p>
+          </div>
+        </div>
+
+        <div class="vision-panel">
+          <span class="section-eyebrow">VISI PROGRAM</span>
+          <h2>Terwujudnya masyarakat yang sadar, tanggap, dan berdaya dalam menghadapi risiko kebakaran.</h2>
+        </div>
+
+        <div class="content-section">
+          <div class="section-heading"><span class="section-eyebrow">MISI PROGRAM</span><h2>Langkah menuju lingkungan siaga.</h2></div>
+          <div class="mission-list">
+            <div class="mission-item"><span>01</span><p>Meningkatkan pengetahuan masyarakat mengenai bahaya dan pencegahan kebakaran.</p></div>
+            <div class="mission-item"><span>02</span><p>Mendorong pembentukan kelompok relawan siaga kebakaran berbasis wilayah.</p></div>
+            <div class="mission-item"><span>03</span><p>Mengembangkan kemampuan dasar masyarakat dalam mitigasi dan penanganan awal kebakaran.</p></div>
+            <div class="mission-item"><span>04</span><p>Memperkuat koordinasi dan kolaborasi antara masyarakat dengan pemerintah serta petugas terkait.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRATEGI -->
+      <section class="app-view" id="view-strategi">
+        <div class="view-head">
+          <span class="section-eyebrow">PENDEKATAN PEMBERDAYAAN</span>
+          <h1>Strategi <span>Pemberdayaan</span></h1>
+          <p>Pemberdayaan masyarakat dilakukan melalui pendekatan yang saling melengkapi.</p>
+        </div>
+
+        <div class="cards-three strategy-cards">
+          <article class="info-card strategy-card"><span class="strategy-number">01</span><span class="card-icon">01</span><h3>Perencanaan dan Kebijakan</h3><p>Mendorong dukungan kebijakan, perencanaan program, serta penguatan peran pemerintah dalam mendukung kesiapsiagaan masyarakat.</p><ul><li>Penguatan dukungan pemerintah</li><li>Perencanaan kegiatan</li><li>Dukungan sumber daya</li></ul></article>
+          <article class="info-card strategy-card"><span class="strategy-number">02</span><span class="card-icon">02</span><h3>Aksi Sosial dan Kemasyarakatan</h3><p>Mengembangkan partisipasi dan kerja sama warga melalui kegiatan kolektif yang berorientasi pada keselamatan lingkungan.</p><ul><li>Pembentukan kelompok relawan</li><li>Koordinasi antarwilayah</li><li>Pelibatan masyarakat</li></ul></article>
+          <article class="info-card strategy-card"><span class="strategy-number">03</span><span class="card-icon">03</span><h3>Pendidikan dan Kesadaran</h3><p>Meningkatkan pengetahuan serta keterampilan masyarakat melalui edukasi dan latihan kesiapsiagaan.</p><ul><li>Sosialisasi pencegahan</li><li>Pelatihan dasar kebakaran</li><li>Simulasi penanganan awal</li></ul></article>
+        </div>
+
+        <div class="content-section">
+          <div class="section-heading"><span class="section-eyebrow">ALUR PELAKSANAAN</span><h2>Dari kesadaran menjadi tindakan.</h2></div>
+          <div class="level-list">
+            <div class="level-item"><span>01</span><div><h3>Identifikasi kebutuhan</h3><p>Mengenali potensi risiko, kondisi lingkungan, dan kebutuhan masyarakat.</p></div></div>
+            <div class="level-item"><span>02</span><div><h3>Pengorganisasian masyarakat</h3><p>Mendorong keterlibatan warga dan pembentukan kelompok relawan.</p></div></div>
+            <div class="level-item"><span>03</span><div><h3>Peningkatan kapasitas</h3><p>Melaksanakan edukasi, sosialisasi, dan pelatihan kesiapsiagaan.</p></div></div>
+            <div class="level-item"><span>04</span><div><h3>Evaluasi berkelanjutan</h3><p>Meninjau pelaksanaan kegiatan dan memperbaiki hal-hal yang masih perlu ditingkatkan.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELAWAN -->
+      <section class="app-view" id="view-relawan">
+        <div class="view-head">
+          <span class="section-eyebrow">ORGANISASI MASYARAKAT</span>
+          <h1>Relawan <span>SAGARA</span></h1>
+          <p>Gagasan pengorganisasian relawan secara berjenjang untuk memperkuat kesiapsiagaan di lingkungan masyarakat.</p>
+        </div>
+
+        <div class="hierarchy-container">
+          <div class="hierarchy-title"><span class="section-eyebrow">STRUKTUR KOORDINASI</span><h2>Bergerak dari wilayah, tumbuh bersama masyarakat.</h2></div>
+          <div class="hierarchy-chart">
+            <div class="hierarchy-level level-district"><span class="hierarchy-icon">01</span><div><small>TINGKAT KECAMATAN</small><h3>Koordinasi Kecamatan</h3><p>Koordinasi dan penguatan kelompok relawan lintas desa atau kelurahan.</p></div></div>
+            <div class="hierarchy-connector"></div>
+            <div class="hierarchy-level level-village"><span class="hierarchy-icon">02</span><div><small>TINGKAT DESA / KELURAHAN</small><h3>Kelompok Relawan Desa</h3><p>Mengorganisasi dan mengoordinasikan kegiatan relawan di tingkat desa atau kelurahan.</p></div></div>
+            <div class="hierarchy-connector"></div>
+            <div class="hierarchy-level level-hamlet"><span class="hierarchy-icon">03</span><div><small>TINGKAT DUSUN</small><h3>Relawan Lingkungan</h3><p>Mendorong kesiapsiagaan dan keterlibatan warga yang paling dekat dengan lingkungan tempat tinggal.</p></div></div>
+          </div>
+          <p class="hierarchy-note">Struktur di atas merupakan rancangan pengorganisasian relawan yang diusulkan dalam gagasan program SAGARA, bukan keterangan bahwa seluruh kelompok telah terbentuk.</p>
+        </div>
+
+        <div class="content-section">
+          <div class="section-heading"><span class="section-eyebrow">PERAN RELAWAN</span><h2>Kontribusi dalam kesiapsiagaan.</h2></div>
+          <div class="cards-three">
+            <article class="info-card"><span class="card-icon">01</span><h3>Mengenali Risiko</h3><p>Membantu mengidentifikasi potensi bahaya kebakaran di lingkungan sekitar.</p></article>
+            <article class="info-card"><span class="card-icon">02</span><h3>Menyampaikan Informasi</h3><p>Mengomunikasikan informasi kejadian dan mengarahkan warga untuk menghubungi petugas terkait.</p></article>
+            <article class="info-card"><span class="card-icon">03</span><h3>Mendukung Pencegahan</h3><p>Mengajak warga menerapkan perilaku aman dan mengikuti edukasi maupun pelatihan.</p></article>
+          </div>
+          <div class="simulation-note"><strong>Catatan penting</strong><p>Relawan masyarakat bukan pengganti petugas pemadam kebakaran. Peran relawan berfokus pada pencegahan, kesiapsiagaan, penyampaian informasi, dan tindakan awal yang aman sesuai kapasitas serta pelatihan.</p></div>
+        </div>
+      </section>
+
+      <!-- EDUKASI DAN SIMULASI -->
+      <section class="app-view" id="view-simulasi">
+        <div class="view-head">
+          <span class="section-eyebrow">EDUKASI DAN KESIAPSIAGAAN</span>
+          <h1>Edukasi dan <span>Simulasi</span></h1>
+          <p>Kenali langkah pencegahan dan pahami gambaran koordinasi penanganan kebakaran melalui simulasi interaktif.</p>
+        </div>
+
+        <div class="content-section">
+          <div class="section-heading"><span class="section-eyebrow">PENCEGAHAN KEBAKARAN</span><h2>Langkah sederhana yang berarti.</h2></div>
+          <div class="cards-four">
+            <article class="info-card"><span class="card-icon">01</span><h3>Periksa Instalasi</h3><p>Gunakan instalasi listrik sesuai standar dan hindari beban listrik berlebih.</p></article>
+            <article class="info-card"><span class="card-icon">02</span><h3>Awasi Sumber Api</h3><p>Jangan meninggalkan kompor atau sumber api tanpa pengawasan.</p></article>
+            <article class="info-card"><span class="card-icon">03</span><h3>Simpan Bahan Aman</h3><p>Jauhkan bahan mudah terbakar dari sumber panas dan api.</p></article>
+            <article class="info-card"><span class="card-icon">04</span><h3>Siapkan Jalur Keluar</h3><p>Pastikan akses keluar rumah dan lingkungan tidak terhalang.</p></article>
+          </div>
+        </div>
+
+        <div class="content-section simulation-section">
+          <div class="section-heading">
+            <span class="section-eyebrow">SIMULASI INTERAKTIF</span>
+            <h2>Simulasi respons kejadian kebakaran.</h2>
+            <p>Pilih salah satu zona pada peta untuk melihat ilustrasi tahapan respons dan pergerakan unit.</p>
+          </div>
+
+          <div class="simulation-layout simulation-layout-v2">
+
+            <!-- PETA: TETAP MENJADI FOKUS UTAMA -->
+            <div class="map-card command-map-card">
+              <div class="map-topbar">
+                <div>
+                  <span class="group-label">SAGARA · PETA KOORDINASI</span>
+                  <h3>Wilayah Kesiapsiagaan</h3>
+                </div>
+                <span class="map-status"><i></i> PETA ILUSTRATIF</span>
+              </div>
+
+              <div class="map-toolbar">
+                <div class="map-location">
+                  <span class="map-location-dot"></span>
+                  <span>Wilayah SAGARA · Majalengka</span>
+                </div>
+                <div class="map-tools">
+                  <button type="button" id="zoomInBtn" aria-label="Perbesar peta">+</button>
+                  <button type="button" id="zoomOutBtn" aria-label="Perkecil peta">−</button>
+                  <button type="button" id="resetCameraBtn">Reset tampilan</button>
+                </div>
+              </div>
+
+              <div class="simulation-map command-map" id="simulationMap">
+                <div class="map-stage command-map-stage" id="mapStage">
+                  <div class="map-grid"></div>
+
+                  <svg class="map-road-network" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="road-outline" d="M-30 350 L1030 350"/>
+                    <path class="road-main" d="M-30 350 L1030 350"/>
+                    <path class="road-outline" d="M500 -30 L500 730"/>
+                    <path class="road-main" d="M500 -30 L500 730"/>
+                    <path class="road-outline" d="M100 100 L900 600"/>
+                    <path class="road-secondary" d="M100 100 L900 600"/>
+                    <path class="road-outline" d="M80 600 L900 100"/>
+                    <path class="road-secondary" d="M80 600 L900 100"/>
+                    <path class="road-minor" d="M180 0 L180 700 M820 0 L820 700 M0 175 L1000 175 M0 525 L1000 525"/>
+                  </svg>
+
+                  <div class="map-district-label district-north">AREA UTARA</div>
+                  <div class="map-district-label district-south">AREA SELATAN</div>
+
+                  <div class="map-neighborhood neighborhood-a">
+                    <span class="neighborhood-heading">DUSUN A</span>
+                    <span>Permukiman warga</span>
+                  </div>
+                  <div class="map-neighborhood neighborhood-b">
+                    <span class="neighborhood-heading">DUSUN B</span>
+                    <span>Permukiman warga</span>
+                  </div>
+                  <div class="map-neighborhood neighborhood-c">
+                    <span class="neighborhood-heading">DUSUN C</span>
+                    <span>Permukiman warga</span>
+                  </div>
+                  <div class="map-neighborhood neighborhood-d">
+                    <span class="neighborhood-heading">DUSUN D</span>
+                    <span>Permukiman warga</span>
+                  </div>
+
+                  <div class="map-road-name road-name-one">JALAN UTAMA</div>
+                  <div class="map-road-name road-name-two">JALAN LINGKUNGAN</div>
+
+                  <div class="map-coordination coordination-district" data-network="district">
+                    <span class="coordination-symbol">K</span>
+                    <div>
+                      <strong>Koordinator Kecamatan</strong>
+                      <small>1 regu koordinator</small>
+                    </div>
+                  </div>
+
+                  <div class="map-coordination coordination-village" data-network="village">
+                    <span class="coordination-symbol">D</span>
+                    <div>
+                      <strong>Gugus Desa</strong>
+                      <small>1 regu · 25 orang</small>
+                    </div>
+                  </div>
+
+                  <div class="map-relay relay-a" data-network="hamlet">
+                    <span class="relay-dot"></span>
+                    <span>Relawan A</span>
+                    <small>Min. 3 orang</small>
+                  </div>
+                  <div class="map-relay relay-b" data-network="hamlet">
+                    <span class="relay-dot"></span>
+                    <span>Relawan B</span>
+                    <small>Min. 3 orang</small>
+                  </div>
+                  <div class="map-relay relay-c" data-network="hamlet">
+                    <span class="relay-dot"></span>
+                    <span>Relawan C</span>
+                    <small>Min. 3 orang</small>
+                  </div>
+                  <div class="map-relay relay-d" data-network="hamlet">
+                    <span class="relay-dot"></span>
+                    <span>Relawan D</span>
+                    <small>Min. 3 orang</small>
+                  </div>
+
+                  <div class="map-damkar" data-network="damkar">
+                    <span class="damkar-symbol">D</span>
+                    <div>
+                      <strong>Pos Damkar</strong>
+                      <small>Unit penanganan</small>
+                    </div>
+                  </div>
+
+                  <div class="map-waterpoint waterpoint-a">
+                    <span>H</span>
+                    <small>Sumber air</small>
+                  </div>
+                  <div class="map-waterpoint waterpoint-b">
+                    <span>H</span>
+                    <small>Sumber air</small>
+                  </div>
+
+                  <button class="zone-pin pin-a" type="button" data-zone="A" aria-label="Pilih lokasi kejadian Zona A">
+                    <span class="pin-dot"></span>
+                    <span class="pin-name">ZONA A</span>
+                  </button>
+                  <button class="zone-pin pin-b" type="button" data-zone="B" aria-label="Pilih lokasi kejadian Zona B">
+                    <span class="pin-dot"></span>
+                    <span class="pin-name">ZONA B</span>
+                  </button>
+                  <button class="zone-pin pin-c" type="button" data-zone="C" aria-label="Pilih lokasi kejadian Zona C">
+                    <span class="pin-dot"></span>
+                    <span class="pin-name">ZONA C</span>
+                  </button>
+
+                  <div class="fire-pack" id="fireScreen">
+                    <span class="smoke"></span>
+                    <span class="flame"></span>
+                    <span class="flame flame-inner"></span>
+                  </div>
+
+                  <div class="water-screen" id="waterScreen">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                  <div class="unit unit-1" id="unit1">U1</div>
+                  <div class="unit unit-2" id="unit2">U2</div>
+                  <div class="unit unit-3" id="unit3">U3</div>
+                </div>
+              </div>
+
+              <div class="map-legend command-legend">
+                <span><i class="legend-fire"></i> Titik kebakaran</span>
+                <span><i class="legend-unit"></i> Unit Damkar</span>
+                <span><i class="legend-hydrant"></i> Sumber air</span>
+                <span><i class="legend-relawan"></i> Relawan dusun</span>
+                <span><i class="legend-coordination"></i> Koordinator</span>
+              </div>
+
+              <div class="map-disclaimer">
+                Peta dan persebaran personel merupakan ilustrasi konsep program SAGARA, bukan data koordinat atau penempatan relawan aktual.
+              </div>
+            </div>
+
+            <!-- PANEL INFORMASI KOORDINASI -->
+            <aside class="control-card command-control-card">
+
+              <section class="coordination-info-panel">
+                <div class="control-group">
+                  <span class="group-label">INFORMASI KOORDINASI</span>
+                  <p class="control-intro">Pilih zona untuk melihat proses koordinasi dan penanganan.</p>
+                  <div class="zone-selector">
+                    <button class="chip" type="button" data-trigger="A">Zona A</button>
+                    <button class="chip" type="button" data-trigger="B">Zona B</button>
+                    <button class="chip" type="button" data-trigger="C">Zona C</button>
+                  </div>
+                </div>
+
+                <div class="coordination-summary">
+                  <span class="group-label">STRUKTUR KOORDINASI SAGARA</span>
+
+                  <div class="coordination-row">
+                    <div>
+                      <strong>Koordinator Kecamatan</strong>
+                      <small>1 regu koordinator · Menghubungkan koordinasi antarwilayah</small>
+                    </div>
+                  </div>
+
+                  <div class="coordination-row">
+                    <div>
+                      <strong>Gugus Relawan Desa / Kelurahan</strong>
+                      <small>1 regu · 25 orang · Mengorganisasi dan meneruskan informasi</small>
+                    </div>
+                  </div>
+
+                  <div class="coordination-row">
+                    <div>
+                      <strong>Relawan Tingkat Dusun</strong>
+                      <small>Minimal 3 orang per dusun · Mendukung kesiapsiagaan lingkungan</small>
+                    </div>
+                  </div>
+
+                  <p class="coordination-footnote">
+                    Target pembentukan gugus satuan berdasarkan Tabel 4.10 Tugas Akhir SAGARA.
+                  </p>
+                </div>
+              </section>
+
+              <!-- STATUS SIMULASI -->
+              <section class="status-box">
+                <div class="status-top">
+                  <span class="group-label">STATUS SIMULASI</span>
+                  <span class="badge" id="statusBadge">Siaga</span>
+                </div>
+
+                <div class="simulation-progress">
+                  <span id="simulationStepLabel">Belum dimulai</span>
+                  <span id="simulationStepCount">0 / 6</span>
+                </div>
+
+                <div class="simulation-progress-track">
+                  <span id="simulationProgressBar"></span>
+                </div>
+
+                <h3 id="statusRegion">Seluruh Wilayah</h3>
+                <p id="statusDesc" aria-live="polite">Pilih Zona A, B, atau C untuk memulai simulasi koordinasi SAGARA.</p>
+              </section>
+
+              <!-- NAVIGASI SIMULASI -->
+              <section class="control-group simulation-navigation-panel">
+                <span class="group-label">NAVIGASI SIMULASI</span>
+
+                <div class="simulation-navigation">
+                  <button class="btn btn-outline" type="button" id="previousStepBtn" disabled>Kembali</button>
+                  <button class="btn btn-primary" type="button" id="nextStepBtn" disabled>Lanjut</button>
+                </div>
+
+                <div class="control-actions">
+                  <button class="btn btn-outline" type="button" id="autoPlayBtn" disabled>Putar otomatis</button>
+                  <button class="btn btn-outline" type="button" id="resetSimBtn">Ulangi</button>
+                </div>
+              </section>
+
+              <div class="simulation-note">
+                <strong>Catatan keselamatan</strong>
+                <p>Relawan berperan dalam pencegahan, kesiapsiagaan, penyampaian informasi, dan dukungan awal sesuai kapasitas pelatihan. Penanganan kebakaran dilakukan oleh petugas berwenang.</p>
+              </div>
+
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOLABORASI -->
+      <section class="app-view" id="view-kolaborasi">
+        <div class="view-head">
+          <span class="section-eyebrow">KERJA SAMA DAN KEBERLANJUTAN</span>
+          <h1>Kolaborasi dan <span>Evaluasi</span></h1>
+          <p>Upaya kesiapsiagaan kebakaran membutuhkan dukungan dan kerja sama berbagai pihak.</p>
+        </div>
+
+        <div class="cards-three">
+          <article class="info-card"><span class="card-icon">01</span><h3>Pemerintah Daerah</h3><p>Mendukung kebijakan, fasilitasi, pembinaan, dan penguatan koordinasi program.</p></article>
+          <article class="info-card"><span class="card-icon">02</span><h3>Pemerintah Desa</h3><p>Mendorong partisipasi warga dan mendukung kegiatan kesiapsiagaan di lingkungan.</p></article>
+          <article class="info-card"><span class="card-icon">03</span><h3>Petugas Pemadam</h3><p>Berperan dalam edukasi teknis, pelatihan, serta penanganan kebakaran sesuai kewenangan.</p></article>
+        </div>
+
+        <div class="content-section">
+          <div class="section-heading"><span class="section-eyebrow">SIKLUS EVALUASI</span><h2>Menjaga program tetap berkembang.</h2></div>
+          <div class="activity-grid">
+            <article class="activity-item"><span>01</span><h3>Pelaksanaan</h3><p>Menjalankan kegiatan edukasi, pembinaan, dan penguatan relawan.</p></article>
+            <article class="activity-item"><span>02</span><h3>Pemantauan</h3><p>Memantau keterlibatan warga dan perkembangan kegiatan.</p></article>
+            <article class="activity-item"><span>03</span><h3>Evaluasi</h3><p>Mengidentifikasi capaian, kendala, dan kebutuhan perbaikan.</p></article>
+            <article class="activity-item"><span>04</span><h3>Tindak Lanjut</h3><p>Menyusun perbaikan dan pengembangan program secara berkelanjutan.</p></article>
+          </div>
+        </div>
+
+        <div class="vision-panel collaboration-panel">
+          <span class="section-eyebrow">PESAN SAGARA</span>
+          <h2>Lingkungan yang aman dibangun melalui kepedulian dan kesiapan bersama.</h2>
+        </div>
+      </section>
+
+      <!-- PROFIL TIM -->
+      <section class="app-view" id="view-profil">
+        <div class="view-head">
+          <span class="section-eyebrow">INFORMASI PENGEMBANG</span>
+          <h1>Profil <span>Tim</span></h1>
+          <p>Informasi penyusunan website dan sumber utama materi program SAGARA.</p>
+        </div>
+
+        <div class="about-panel source-panel">
+          <span class="section-eyebrow">TENTANG WEBSITE</span>
+          <h2>Website Satuan Siaga Kebakaran Bersama (SAGARA)</h2>
+          <p>Website Satuan Siaga Kebakaran Bersama (SAGARA) disusun sebagai media informasi dan pengenalan program pemberdayaan masyarakat dalam upaya penanganan, penanggulangan, dan pencegahan kebakaran.</p>
+          <p>Penyusunan website ini didasarkan pada Laporan Tugas Akhir berjudul <em>Pemberdayaan Masyarakat melalui Program Satuan Siaga Kebakaran Bersama (SAGARA) sebagai Upaya Penanganan, Penanggulangan, dan Pencegahan Kebakaran di Kabupaten Majalengka</em> oleh <strong>Habib Muhammad Romdhoni Mubarok</strong>, Program Studi Administrasi Pemerintahan, Universitas Padjadjaran.</p>
+        </div>
+
+        <div class="content-section team-section">
+          <section class="sagara-archive" id="sagaraArchive" aria-labelledby="archiveTitle">
+            <div class="archive-heading">
+              <h2 id="archiveTitle">Dokumentasi Kelompok 4</h2>
+            </div>
+
+            <div class="archive-stage" id="archiveStage">
+              <button class="archive-folder" id="archiveFolderBtn" type="button" aria-expanded="false" aria-controls="archiveGallery" aria-label="Buka dokumentasi Kelompok 4">
+                <span class="folder-back"></span>
+                <span class="folder-tab"></span>
+                <span class="folder-paper paper-one"></span>
+                <span class="folder-paper paper-two"></span>
+                <span class="folder-front"></span>
+                <span class="folder-glass">
+                  <span class="folder-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                      <path d="M4 10h9l3 3h12v13H4V10Z" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M4 10V7h9l3 3" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </span>
+                  <span class="folder-title">DOKUMENTASI</span>
+                  <span class="folder-subtitle">KELOMPOK 4 · SAGARA</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="archive-gallery" id="archiveGallery" aria-hidden="true">
+              <button class="archive-photo photo-a" type="button" data-caption="Dokumentasi Kelompok 4 — Foto 1" tabindex="-1">
+                <img src="Images/Dokumentasi.jpeg" alt="Dokumentasi Kelompok 4 1" loading="lazy">
+                <span>Dokumentasi 01</span>
+              </button>
+              <button class="archive-photo photo-b" type="button" data-caption="Dokumentasi Kelompok 4 — Foto 2" tabindex="-1">
+                <img src="Images/Dokumentasi 2.jpeg" alt="Dokumentasi Kelompok 4 2" loading="lazy">
+                <span>Dokumentasi 02</span>
+              </button>
+              <button class="archive-photo photo-c" type="button" data-caption="Dokumentasi Kelompok 4 — Foto 3" tabindex="-1">
+                <img src="Images/Dokumentasi 3.jpeg" alt="Dokumentasi Kelompok 4 3" loading="lazy">
+                <span>Dokumentasi 03</span>
+              </button>
+              <button class="archive-photo photo-d" type="button" data-caption="Dokumentasi Kelompok 4 — Foto 4" tabindex="-1">
+                <img src="Images/Dokumentasi 4.jpeg" alt="Dokumentasi Kelompok 4 4" loading="lazy">
+                <span>Dokumentasi 04</span>
+              </button>
+              <button class="archive-photo photo-e" type="button" data-caption="Dokumentasi Kelompok 4 — Foto 5" tabindex="-1">
+                <img src="Images/Dokumentasi 5.jpeg" alt="Dokumentasi Kelompok 4 5" loading="lazy">
+                <span>Dokumentasi 05</span>
+              </button>
+            </div>
+
+            <button class="archive-close" type="button" id="archiveCloseBtn" hidden>Tutup arsip</button>
+          </section>
+
+          <div class="archive-lightbox" id="archiveLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau dokumentasi" aria-hidden="true">
+            <button class="lightbox-dismiss" type="button" aria-label="Tutup pratinjau">×</button>
+            <button class="lightbox-prev" type="button" aria-label="Foto sebelumnya">‹</button>
+            <figure>
+              <img id="lightboxImage" alt="">
+              <figcaption id="lightboxCaption"></figcaption>
+            </figure>
+            <button class="lightbox-next" type="button" aria-label="Foto berikutnya">›</button>
+          </div>
+
+          <div class="team-grid">
+            <article class="team-member"><span>01</span><h3>Eky Maulana Ramadhan</h3></article>
+            <article class="team-member"><span>02</span><h3>Kartika Uswatun Hasanah Pratiwi</h3></article>
+            <article class="team-member"><span>03</span><h3>Alipa Zaria Sopa</h3></article>
+            <article class="team-member"><span>04</span><h3>Imelda Dwi Aryanti</h3></article>
+            <article class="team-member"><span>05</span><h3>Firly Puspa Anggraeni</h3></article>
+            <article class="team-member"><span>06</span><h3>Adinda Putri Velisyah</h3></article>
+            <article class="team-member"><span>07</span><h3>Hana Nabila Khairunnisa</h3></article>
+            <article class="team-member"><span>08</span><h3>Akhtar Isnaini Rustiandi</h3></article>
+            <article class="team-member"><span>09</span><h3>Argya Athayazka Kartiwa</h3></article>
+            <article class="team-member"><span>10</span><h3>Shifa Sulestiawati</h3></article>
+            <article class="team-member"><span>11</span><h3>Ikhsan Aulia Rahman</h3></article>
+            <article class="team-member"><span>12</span><h3>Tanaya Widya Ramdani</h3></article>
+            <article class="team-member"><span>13</span><h3>Syahnia Dwi Rahmadini</h3></article>
+            <article class="team-member"><span>14</span><h3>Tita Keisha Michaela</h3></article>
+          </div>
+        </div>
+
+        <div class="source-panel">
+          <span class="section-eyebrow">SUMBER UTAMA</span>
+          <h3>Laporan Tugas Akhir</h3>
+          <p>Habib Muhammad Romdhoni Mubarok. (2025). <em>Pemberdayaan Masyarakat melalui Program Satuan Siaga Kebakaran Bersama (SAGARA) sebagai Upaya Penanganan, Penanggulangan, dan Pencegahan Kebakaran di Kabupaten Majalengka.</em> Program Studi Administrasi Pemerintahan, Universitas Padjadjaran.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-brand">SAGARA</div>
+      <p>Warga Siaga, Api Terkendali</p>
+      <small>Media informasi dan pengenalan program pemberdayaan masyarakat.</small>
+    </footer>
+
+    <nav class="mobile-dock" aria-label="Navigasi halaman">
+      <button class="dock-btn is-active" type="button" data-view-target="beranda"><span class="dock-icon" aria-hidden="true">⌂</span><small>Beranda</small></button>
+      <button class="dock-btn" type="button" data-view-target="tentang"><span class="dock-icon" aria-hidden="true">S</span><small>Tentang</small></button>
+      <button class="dock-btn" type="button" data-view-target="relawan"><span class="dock-icon" aria-hidden="true">R</span><small>Relawan</small></button>
+      <button class="dock-btn" type="button" data-view-target="simulasi"><span class="dock-icon" aria-hidden="true">◎</span><small>Simulasi</small></button>
+      <button class="dock-btn" type="button" data-view-target="profil"><span class="dock-icon" aria-hidden="true">○</span><small>Profil</small></button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
