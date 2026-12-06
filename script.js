@@ -24,8 +24,9 @@
   let cameraY = 0;
 
   let audioContext = null;
-  let activeSounds = [];
-  let speechEnabled = true;
+let activeSounds = [];
+let speechEnabled = true;
+let speechTimer = null;
 
   const splash = $("#appSplash");
   const welcome = $("#welcomeScreen");
@@ -407,12 +408,15 @@
   }
 
   function stopAudio() {
-    stopSounds();
+  stopSounds();
 
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+  if ("speechSynthesis" in window) {
+    clearTimeout(speechTimer);
+    speechTimer = null;
+
+    window.speechSynthesis.cancel();
   }
+}
 
   function playSound(type) {
     stopSounds();
@@ -484,27 +488,51 @@
     }
   }
 
-  function speak(text) {
-    if (
-      !speechEnabled ||
-      !("speechSynthesis" in window)
-    ) return;
+  
+function speak(text) {
+  if (
+    !speechEnabled ||
+    !("speechSynthesis" in window) ||
+    !text
+  ) return;
 
-    window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
 
+  // Hentikan narasi sebelumnya
+  clearTimeout(speechTimer);
+  synth.cancel();
+
+  // Beri waktu browser HP untuk menyelesaikan cancel()
+  speechTimer = setTimeout(() => {
     const utterance = new SpeechSynthesisUtterance(text);
 
+    // Bahasa dan pengaturan narasi
     utterance.lang = "id-ID";
     utterance.rate = 0.94;
     utterance.pitch = 1;
     utterance.volume = 1;
 
-    window.speechSynthesis.speak(utterance);
-  }
+    // Prioritaskan suara bahasa Indonesia
+    const voices = synth.getVoices();
 
-  /* =========================================
-     BUILD 3D MAP
-  ========================================= */
+    const indoVoice = voices.find(voice =>
+      /^id(-|$)/i.test(voice.lang)
+    );
+
+    if (indoVoice) {
+      utterance.voice = indoVoice;
+    }
+
+    // Pastikan mesin suara tidak dalam kondisi pause
+    synth.resume();
+
+    // Jalankan narasi
+    synth.speak(utterance);
+
+    speechTimer = null;
+
+  }, 250);
+}
 
   function buildMap() {
     if (!mapStage) return;
