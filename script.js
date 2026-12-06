@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -24,9 +23,12 @@
   let cameraY = 0;
 
   let audioContext = null;
-let activeSounds = [];
-let speechEnabled = true;
-let speechTimer = null;
+  let activeSounds = [];
+  let narrationRequestId = 0;
+
+  const narrationAudio = new Audio();
+  narrationAudio.preload = "auto";
+  narrationAudio.playsInline = true;
 
   const splash = $("#appSplash");
   const welcome = $("#welcomeScreen");
@@ -298,7 +300,7 @@ let speechTimer = null;
     body.classList.add("splash-open");
   });
 
-  /* =========================================
+    /* =========================================
      AUDIO ENGINE
   ========================================= */
 
@@ -407,16 +409,24 @@ let speechTimer = null;
     activeSounds = [];
   }
 
-  function stopAudio() {
-  stopSounds();
+  function stopNarration() {
+    narrationRequestId++;
 
-  if ("speechSynthesis" in window) {
-    clearTimeout(speechTimer);
-    speechTimer = null;
+    narrationAudio.pause();
+    narrationAudio.onended = null;
+    narrationAudio.onerror = null;
 
-    window.speechSynthesis.cancel();
+    try {
+      narrationAudio.currentTime = 0;
+    } catch (_) {
+      // Audio belum memiliki metadata.
+    }
   }
-}
+
+  function stopAudio() {
+    stopSounds();
+    stopNarration();
+  }
 
   function playSound(type) {
     stopSounds();
@@ -488,51 +498,71 @@ let speechTimer = null;
     }
   }
 
-  
-function speak(text) {
-  if (
-    !speechEnabled ||
-    !("speechSynthesis" in window) ||
-    !text
-  ) return;
+  /* =========================================
+     NARASI MP3
+  ========================================= */
 
-  const synth = window.speechSynthesis;
+  function playNarration(stepIndex, onComplete = null) {
+    const step = steps[stepIndex];
 
-  // Hentikan narasi sebelumnya
-  clearTimeout(speechTimer);
-  synth.cancel();
-
-  // Beri waktu browser HP untuk menyelesaikan cancel()
-  speechTimer = setTimeout(() => {
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    // Bahasa dan pengaturan narasi
-    utterance.lang = "id-ID";
-    utterance.rate = 0.94;
-    utterance.pitch = 1;
-    utterance.volume = 1;
-
-    // Prioritaskan suara bahasa Indonesia
-    const voices = synth.getVoices();
-
-    const indoVoice = voices.find(voice =>
-      /^id(-|$)/i.test(voice.lang)
-    );
-
-    if (indoVoice) {
-      utterance.voice = indoVoice;
+    if (!step) {
+      if (typeof onComplete === "function") onComplete();
+      return;
     }
 
-    // Pastikan mesin suara tidak dalam kondisi pause
-    synth.resume();
+    const requestId = ++narrationRequestId;
+    let completed = false;
 
-    // Jalankan narasi
-    synth.speak(utterance);
+    const finish = () => {
+      if (completed || requestId !== narrationRequestId) return;
 
-    speechTimer = null;
+      completed = true;
 
-  }, 250);
-}
+      narrationAudio.onended = null;
+      narrationAudio.onerror = null;
+
+      if (typeof onComplete === "function") {
+        onComplete();
+      }
+    };
+
+    narrationAudio.pause();
+    narrationAudio.onended = finish;
+
+    narrationAudio.onerror = () => {
+      console.error(
+        `Narasi tahap ${stepIndex + 1} gagal dimuat. Periksa file Audio/Narasi-${stepIndex + 1}.mp3 dan huruf besar-kecil nama folder/file.`
+      );
+
+      finish();
+    };
+
+    narrationAudio.src = new URL(
+      `Audio/Narasi-${stepIndex + 1}.mp3`,
+      document.baseURI
+    ).href;
+
+    narrationAudio.load();
+
+    const playPromise = narrationAudio.play();
+
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(error => {
+        if (requestId !== narrationRequestId) return;
+
+        console.error(
+          `Narasi tahap ${stepIndex + 1} tidak dapat diputar:`,
+          error
+        );
+
+        finish();
+      });
+    }
+  }
+
+  /* =========================================
+     BUILD MAP
+  ========================================= */
 
   function buildMap() {
     if (!mapStage) return;
@@ -779,7 +809,7 @@ function speak(text) {
     ) * 180 / Math.PI;
   }
 
-  function moveTruck(truck, point, angle, offset = 0) {
+    function moveTruck(truck, point, angle, offset = 0) {
     if (!truck) return;
 
     const x = point[0] + offset;
@@ -856,6 +886,7 @@ function speak(text) {
       const angle = routeAngle(route, eased);
 
       moveTruck(truckOne, point, angle);
+
       moveTruck(
         truckTwo,
         interpolateRoute(route, Math.max(0, eased - 0.07)),
@@ -1005,7 +1036,7 @@ function speak(text) {
      SIMULATION STEP
   ========================================= */
 
-  function goToStep(index, silent = false) {
+  function goToStep(index, silent = false, onNarrationEnd = null) {
     if (!activeZone) return;
 
     currentStep = clamp(index, 0, TOTAL_STEPS - 1);
@@ -1056,12 +1087,10 @@ function speak(text) {
     }
 
     if (!silent) {
-      speak(step.narration);
+      playNarration(currentStep, onNarrationEnd);
       playSound(step.sound);
-    }
-
-    if (currentStep === TOTAL_STEPS - 1) {
-      stopAutoplay();
+    } else if (typeof onNarrationEnd === "function") {
+      onNarrationEnd();
     }
   }
 
@@ -1108,22 +1137,25 @@ function speak(text) {
   }
 
   function playNextAutomatically() {
+    if (autoplayTimer === null) return;
+
     if (!activeZone || currentStep >= TOTAL_STEPS - 1) {
       stopAutoplay();
       return;
     }
 
-    const duration = steps[currentStep].duration;
-
+    // Tunggu 900 ms setelah narasi benar-benar selesai.
     autoplayTimer = setTimeout(() => {
-      nextStep();
+      if (autoplayTimer === null) return;
 
-      if (currentStep < TOTAL_STEPS - 1) {
-        playNextAutomatically();
-      } else {
-        stopAutoplay();
-      }
-    }, duration);
+      autoplayTimer = -1;
+
+      goToStep(
+        currentStep + 1,
+        false,
+        playNextAutomatically
+      );
+    }, 900);
   }
 
   function toggleAutoplay() {
@@ -1131,26 +1163,32 @@ function speak(text) {
 
     initializeAudio();
 
-    if (autoplayTimer) {
+    if (autoplayTimer !== null) {
       stopAutoplay();
       stopAudio();
       return;
     }
 
     if (currentStep >= TOTAL_STEPS - 1) {
-      goToStep(0);
+      currentStep = 0;
     }
 
     autoButton.textContent = "Jeda";
     autoButton.classList.add("is-active");
     autoButton.setAttribute("aria-pressed", "true");
 
-    playNextAutomatically();
+    autoplayTimer = -1;
+
+    goToStep(
+      currentStep < 0 ? 0 : currentStep,
+      false,
+      playNextAutomatically
+    );
   }
 
   autoButton?.addEventListener("click", toggleAutoplay);
 
-  /* =========================================
+    /* =========================================
      RESET SIMULATION
   ========================================= */
 
@@ -1280,87 +1318,186 @@ function speak(text) {
      ARCHIVE / DOCUMENTATION GALLERY
   ========================================= */
 
-  
-/* =========================================
-   SAGARA — DOKUMENTASI KELOMPOK 4
-========================================= */
+  /* =========================================
+     SAGARA — DOKUMENTASI KELOMPOK 4
+  ========================================= */
 
-(() => {
-  const archive = document.getElementById("sagaraArchive");
-  const folder = document.getElementById("archiveFolderBtn");
-  const gallery = document.getElementById("archiveGallery");
-  const lightbox = document.getElementById("archiveLightbox");
-  const imageView = document.getElementById("lightboxImage");
-  const caption = document.getElementById("lightboxCaption");
-  const closeFolderButton = document.getElementById("archiveCloseBtn");
+  (() => {
+    const archive = document.getElementById("sagaraArchive");
+    const folder = document.getElementById("archiveFolderBtn");
+    const gallery = document.getElementById("archiveGallery");
+    const lightbox = document.getElementById("archiveLightbox");
+    const imageView = document.getElementById("lightboxImage");
+    const caption = document.getElementById("lightboxCaption");
+    const closeFolderButton = document.getElementById("archiveCloseBtn");
 
-  if (!archive || !folder || !gallery || !lightbox || !imageView) {
-    console.error("SAGARA Archive: elemen dokumentasi tidak ditemukan.");
-    return;
-  }
-
-  const photos = [...gallery.querySelectorAll(".archive-photo")];
-  const closeButton = lightbox.querySelector(".lightbox-dismiss");
-  const previousButton = lightbox.querySelector(".lightbox-prev");
-  const nextButton = lightbox.querySelector(".lightbox-next");
-
-  let currentIndex = 0;
-  let previousFocus = null;
-
-  // Periksa seluruh foto
-  photos.forEach((photo, index) => {
-    const img = photo.querySelector("img");
-
-    if (!img) return;
-
-    img.addEventListener("error", () => {
-      console.error(
-        `Foto dokumentasi ${index + 1} gagal dimuat:`,
-        img.getAttribute("src")
-      );
-      photo.classList.add("image-error");
-    });
-
-    img.addEventListener("load", () => {
-      photo.classList.remove("image-error");
-    });
-  });
-
-  function openFolder() {
-    archive.classList.add("is-open");
-
-    folder.setAttribute("aria-expanded", "true");
-    gallery.setAttribute("aria-hidden", "false");
-
-    photos.forEach(photo => {
-      photo.tabIndex = 0;
-    });
-
-    if (closeFolderButton) {
-      closeFolderButton.hidden = false;
+    if (!archive || !folder || !gallery || !lightbox || !imageView) {
+      console.error("SAGARA Archive: elemen dokumentasi tidak ditemukan.");
+      return;
     }
-  }
 
-  function closeLightbox() {
-    lightbox.classList.remove("is-visible");
-    lightbox.setAttribute("aria-hidden", "true");
+    const photos = [...gallery.querySelectorAll(".archive-photo")];
+    const closeButton = lightbox.querySelector(".lightbox-dismiss");
+    const previousButton = lightbox.querySelector(".lightbox-prev");
+    const nextButton = lightbox.querySelector(".lightbox-next");
 
-    document.body.style.overflow = "";
+    let currentIndex = 0;
+    let previousFocus = null;
 
-    imageView.removeAttribute("src");
+    photos.forEach((photo, index) => {
+      const img = photo.querySelector("img");
 
-    if (previousFocus && document.contains(previousFocus)) {
-      previousFocus.focus();
+      if (!img) return;
+
+      img.addEventListener("error", () => {
+        console.error(
+          `Foto dokumentasi ${index + 1} gagal dimuat:`,
+          img.getAttribute("src")
+        );
+
+        photo.classList.add("image-error");
+      });
+
+      img.addEventListener("load", () => {
+        photo.classList.remove("image-error");
+      });
+    });
+
+    function openFolder() {
+      archive.classList.add("is-open");
+
+      folder.setAttribute("aria-expanded", "true");
+      gallery.setAttribute("aria-hidden", "false");
+
+      photos.forEach(photo => {
+        photo.tabIndex = 0;
+      });
+
+      if (closeFolderButton) {
+        closeFolderButton.hidden = false;
+      }
     }
-  }
 
-  function closeFolder() {
-    closeLightbox();
+    function closeLightbox() {
+      lightbox.classList.remove("is-visible");
+      lightbox.setAttribute("aria-hidden", "true");
 
+      document.body.style.overflow = "";
+
+      imageView.removeAttribute("src");
+
+      if (previousFocus && document.contains(previousFocus)) {
+        previousFocus.focus();
+      }
+    }
+
+    function closeFolder() {
+      closeLightbox();
+
+      archive.classList.remove("is-open");
+
+      folder.setAttribute("aria-expanded", "false");
+      gallery.setAttribute("aria-hidden", "true");
+
+      photos.forEach(photo => {
+        photo.tabIndex = -1;
+      });
+
+      if (closeFolderButton) {
+        closeFolderButton.hidden = true;
+      }
+
+      folder.focus();
+    }
+
+    function showPhoto(index) {
+      if (!photos.length) return;
+
+      currentIndex = (index + photos.length) % photos.length;
+
+      const photo = photos[currentIndex];
+      const thumbnail = photo.querySelector("img");
+
+      if (!thumbnail) return;
+
+      if (!thumbnail.complete || thumbnail.naturalWidth === 0) {
+        console.error(
+          "Foto tidak ditemukan:",
+          thumbnail.getAttribute("src")
+        );
+
+        return;
+      }
+
+      previousFocus = photo;
+
+      imageView.src = thumbnail.currentSrc || thumbnail.src;
+      imageView.alt = thumbnail.alt || "Dokumentasi Kelompok 4";
+
+      if (caption) {
+        caption.textContent =
+          photo.dataset.caption ||
+          thumbnail.alt ||
+          `Dokumentasi ${currentIndex + 1}`;
+      }
+
+      lightbox.classList.add("is-visible");
+      lightbox.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+
+      closeButton?.focus();
+    }
+
+    folder.addEventListener("click", () => {
+      if (archive.classList.contains("is-open")) {
+        closeFolder();
+      } else {
+        openFolder();
+      }
+    });
+
+    closeFolderButton?.addEventListener("click", closeFolder);
+
+    photos.forEach((photo, index) => {
+      photo.addEventListener("click", () => {
+        showPhoto(index);
+      });
+    });
+
+    closeButton?.addEventListener("click", closeLightbox);
+
+    previousButton?.addEventListener("click", () => {
+      showPhoto(currentIndex - 1);
+    });
+
+    nextButton?.addEventListener("click", () => {
+      showPhoto(currentIndex + 1);
+    });
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (lightbox.classList.contains("is-visible")) {
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
+        if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
+      } else if (
+        event.key === "Escape" &&
+        archive.classList.contains("is-open")
+      ) {
+        closeFolder();
+      }
+    });
+
+    // Kondisi awal
     archive.classList.remove("is-open");
-
-    folder.setAttribute("aria-expanded", "false");
     gallery.setAttribute("aria-hidden", "true");
+    folder.setAttribute("aria-expanded", "false");
 
     photos.forEach(photo => {
       photo.tabIndex = -1;
@@ -1369,119 +1506,19 @@ function speak(text) {
     if (closeFolderButton) {
       closeFolderButton.hidden = true;
     }
+  })();
 
-    folder.focus();
-  }
-
-  function showPhoto(index) {
-    if (!photos.length) return;
-
-    currentIndex = (index + photos.length) % photos.length;
-
-    const photo = photos[currentIndex];
-    const thumbnail = photo.querySelector("img");
-
-    if (!thumbnail) return;
-
-    if (!thumbnail.complete || thumbnail.naturalWidth === 0) {
-      console.error(
-        "Foto tidak ditemukan:",
-        thumbnail.getAttribute("src")
-      );
-      return;
-    }
-
-    previousFocus = photo;
-
-    imageView.src = thumbnail.currentSrc || thumbnail.src;
-    imageView.alt = thumbnail.alt || "Dokumentasi Kelompok 4";
-
-    if (caption) {
-      caption.textContent =
-        photo.dataset.caption ||
-        thumbnail.alt ||
-        `Dokumentasi ${currentIndex + 1}`;
-    }
-
-    lightbox.classList.add("is-visible");
-    lightbox.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    closeButton?.focus();
-  }
-
-  folder.addEventListener("click", () => {
-    if (archive.classList.contains("is-open")) {
-      closeFolder();
-    } else {
-      openFolder();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopAutoplay();
+      stopAudio();
+      cancelVehicleAnimation();
     }
   });
 
-  closeFolderButton?.addEventListener("click", closeFolder);
+  window.addEventListener("resize", applyCamera);
 
-  photos.forEach((photo, index) => {
-    photo.addEventListener("click", () => {
-      showPhoto(index);
-    });
-  });
+  setTheme("night");
+  resetSimulation();
 
-  closeButton?.addEventListener("click", closeLightbox);
-
-  previousButton?.addEventListener("click", () => {
-    showPhoto(currentIndex - 1);
-  });
-
-  nextButton?.addEventListener("click", () => {
-    showPhoto(currentIndex + 1);
-  });
-
-  lightbox.addEventListener("click", event => {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
-  });
-
-  document.addEventListener("keydown", event => {
-    if (lightbox.classList.contains("is-visible")) {
-      if (event.key === "Escape") closeLightbox();
-      if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
-      if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
-    } else if (
-      event.key === "Escape" &&
-      archive.classList.contains("is-open")
-    ) {
-      closeFolder();
-    }
-  });
-
-  // Kondisi awal
-  archive.classList.remove("is-open");
-  gallery.setAttribute("aria-hidden", "true");
-  folder.setAttribute("aria-expanded", "false");
-
-  photos.forEach(photo => {
-    photo.tabIndex = -1;
-  });
-
-  if (closeFolderButton) {
-    closeFolderButton.hidden = true;
-  }
-})();
-
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    stopAutoplay();
-    stopAudio();
-    cancelVehicleAnimation();
-  }
-});
-
-window.addEventListener("resize", applyCamera);
-
-setTheme("night");
-resetSimulation();
-
-// Penutup IIFE utama simulasi: pertahankan
 })();
