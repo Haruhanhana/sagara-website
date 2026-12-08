@@ -1,3 +1,4 @@
+
 (() => {
   "use strict";
 
@@ -9,6 +10,7 @@
 
   const root = document.documentElement;
   const body = document.body;
+
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
@@ -53,12 +55,12 @@
   const TOTAL_STEPS = 6;
 
   /* =========================================
-     DATA WILAYAH
+     DATA ZONA KEBAKARAN
   ========================================= */
 
   const zones = {
     A: {
-      name: "Permukiman Dusun A",
+      name: "Kawasan Hutan Zona A",
       x: 25,
       y: 27,
       route: [
@@ -70,11 +72,16 @@
         [40, 40],
         [32, 33],
         [25, 27]
-      ]
+      ],
+      origins: {
+        hamlet: [14, 46],
+        village: [48, 12],
+        district: [15, 12]
+      }
     },
 
     B: {
-      name: "Permukiman Dusun B",
+      name: "Kawasan Hutan Zona B",
       x: 73,
       y: 28,
       route: [
@@ -85,11 +92,16 @@
         [82, 40],
         [78, 34],
         [73, 28]
-      ]
+      ],
+      origins: {
+        hamlet: [86, 46],
+        village: [48, 12],
+        district: [15, 12]
+      }
     },
 
     C: {
-      name: "Permukiman Dusun C",
+      name: "Kawasan Hutan Zona C",
       x: 50,
       y: 72,
       route: [
@@ -98,88 +110,89 @@
         [68, 76],
         [60, 74],
         [50, 72]
-      ]
+      ],
+      origins: {
+        hamlet: [48, 87],
+        village: [48, 12],
+        district: [15, 12]
+      }
     }
   };
 
-  /* =========================================
-     TAHAPAN SIMULASI
-  ========================================= */
-
   const steps = [
     {
-      title: "Laporan Kejadian",
-      badge: "Laporan diterima",
+      title: "Titik Kebakaran",
+      badge: "Kebakaran terdeteksi",
       description:
-        "Informasi awal mengenai dugaan kebakaran diterima. Warga yang mengetahui kejadian menyampaikan laporan kepada pihak terkait. Lokasi dan kondisi awal dicatat sebagai dasar koordinasi.",
+        "Api muncul di kawasan hutan, kemudian membesar secara bertahap. Respons gugus menyesuaikan luas dan jenis kebakaran. Yang kecil bisa ditangani gugus dulu sesuai pelatihan, sedangkan yang besar, misalnya rumah, lahan luas, listrik, atau B3, tetap dilaporkan ke pemadam.",
 
       narration:
-        "Tahap pertama, laporan kejadian. Informasi mengenai dugaan kebakaran diterima. Warga menyampaikan informasi lokasi dan kondisi awal kepada pihak terkait agar respons dapat segera dikoordinasikan.",
+        "Tahap pertama, titik kebakaran. Api muncul di kawasan hutan, kemudian membesar secara bertahap. Respons gugus menyesuaikan luas dan jenis kebakaran. Yang kecil bisa ditangani gugus dulu sesuai pelatihan, sedangkan yang besar, misalnya rumah, lahan luas, listrik, atau B tiga, tetap dilaporkan ke pemadam.",
 
       duration: 15000,
       sound: "alert"
     },
 
     {
-      title: "Verifikasi Informasi",
-      badge: "Verifikasi",
+      title: "Respons Gugus Dusun",
+      badge: "Gugus dusun bergerak",
       description:
-        "Koordinator kecamatan menerima informasi awal, memeriksa kejelasan laporan, mengidentifikasi kebutuhan respons, dan memastikan informasi diteruskan kepada pihak yang berwenang.",
+        "Gugus dusun terdekat bergerak menuju titik kebakaran sebagai respons pertama dan membantu penanganan awal.",
 
       narration:
-        "Tahap kedua, verifikasi informasi. Koordinator kecamatan menerima informasi awal, memeriksa kejelasan laporan, dan mengidentifikasi kebutuhan penanganan. Informasi yang telah diperoleh diteruskan kepada pihak terkait.",
+        "Tahap kedua, respons gugus dusun. Gugus dusun terdekat bergerak menuju titik kebakaran sebagai respons pertama dan membantu penanganan awal.",
 
       duration: 16000,
       sound: "radio"
     },
 
     {
-      title: "Koordinasi Wilayah",
-      badge: "Koordinasi aktif",
+      title: "Dukungan Gugus Desa",
+      badge: "Gugus desa bergerak",
       description:
-        "Koordinator kecamatan menghubungkan koordinasi dengan gugus relawan desa atau kelurahan. Kelompok relawan desa meneruskan informasi kepada relawan tingkat dusun untuk membantu kesiapsiagaan lingkungan.",
+        "Gugus desa bergerak setelahnya untuk membantu koordinasi dan memberikan dukungan lapangan.",
 
       narration:
-        "Tahap ketiga, koordinasi wilayah. Koordinator kecamatan menghubungkan komunikasi dengan gugus relawan desa atau kelurahan. Kelompok relawan desa meneruskan informasi kepada relawan dusun. Relawan membantu menginformasikan kondisi lingkungan, mengarahkan warga menjauhi area berbahaya, dan menjaga akses petugas tetap terbuka.",
+        "Tahap ketiga, dukungan gugus desa. Gugus desa bergerak setelah gugus dusun untuk membantu koordinasi dan memberikan dukungan lapangan.",
 
-      duration: 19000,
+      duration: 17000,
       sound: "radio"
     },
 
     {
-      title: "Mobilisasi Petugas",
-      badge: "Unit bergerak",
+      title: "Koordinasi Gugus Kecamatan",
+      badge: "Koordinasi kecamatan aktif",
       description:
-        "Petugas pemadam kebakaran menerima informasi dan bergerak menuju lokasi. Relawan memberikan informasi akses jalan serta membantu menjaga masyarakat berada pada jarak aman.",
+        "Gugus kecamatan aktif mendukung koordinasi, sterilisasi area, dan mencari sumber air selagi pemadam menuju lokasi.",
 
       narration:
-        "Tahap keempat, mobilisasi petugas. Petugas pemadam kebakaran bergerak menuju lokasi melalui jalur yang tersedia. Sirene kendaraan menjadi tanda peringatan bagi pengguna jalan. Relawan dusun membantu memberikan informasi akses lingkungan dan mengingatkan warga agar tidak menghalangi perjalanan kendaraan darurat.",
+        "Tahap keempat, koordinasi gugus kecamatan. Gugus kecamatan aktif mendukung koordinasi, sterilisasi area, dan mencari sumber air selagi pemadam menuju lokasi.",
 
       duration: 19000,
       sound: "siren"
     },
 
     {
-      title: "Penanganan Kebakaran",
-      badge: "Penanganan",
+      title: "Kedatangan Damkar",
+      badge: "Damkar tiba di lokasi",
       description:
-        "Petugas berwenang melakukan penilaian situasi dan tindakan pemadaman sesuai prosedur. Relawan tetap mendukung komunikasi, membantu menjaga area aman, dan tidak mengambil alih tugas petugas.",
+        "Kendaraan pemadam kebakaran tiba di titik kejadian dan mengambil alih komando setelah tiba. Gugus tetap memberikan dukungan sesuai kebutuhan dan arahan petugas.",
 
       narration:
-        "Tahap kelima, penanganan kebakaran. Petugas pemadam melakukan penilaian kondisi dan proses pemadaman sesuai prosedur keselamatan. Aliran air diarahkan untuk membantu mengendalikan api. Relawan membantu menjaga jarak aman, menyampaikan informasi, dan memastikan warga tidak mendekati lokasi kejadian.",
+        "Tahap kelima, kedatangan Damkar. Pemadam kebakaran tiba di lokasi dan mengambil alih komando setelah tiba. Gugus tetap membantu sesuai kebutuhan dan arahan petugas.",
 
       duration: 20000,
       sound: "water"
     },
 
     {
-      title: "Situasi Terkendali dan Evaluasi",
-      badge: "Situasi terkendali",
+      title: "Penanganan Lanjutan",
+      badge: "Penanganan lanjutan",
       description:
-        "Dalam ilustrasi simulasi, api berhasil dikendalikan. Petugas melakukan pemeriksaan lanjutan. Koordinator kecamatan, gugus desa, dan relawan mengevaluasi proses komunikasi, mobilisasi, serta kesiapsiagaan lingkungan.",
+        "Gugus membantu proses evakuasi, pendataan penyebab kebakaran, dan rehabilitasi korban sebagai bagian dari penanganan lanjutan.",
 
       narration:
-        "Tahap keenam, situasi terkendali dan evaluasi. Setelah api dikendalikan, petugas melakukan pemeriksaan lanjutan. Koordinator kecamatan, gugus desa, dan relawan dapat mengevaluasi proses koordinasi serta kesiapsiagaan masyarakat. Inilah pentingnya kerja sama seluruh pihak dalam program SAGARA.",
+        "Tahap keenam, penanganan lanjutan. Gugus membantu evakuasi, pendataan penyebab kebakaran, dan rehabilitasi korban.",
 
       duration: 17000,
       sound: "complete"
@@ -300,7 +313,7 @@
     body.classList.add("splash-open");
   });
 
-    /* =========================================
+  /* =========================================
      AUDIO ENGINE
   ========================================= */
 
@@ -354,10 +367,14 @@
     activeSounds.push(oscillator);
   }
 
-  function createNoise(volume = 0.025, filterFrequency = 1200) {
+  function createNoise(
+    volume = 0.025,
+    filterFrequency = 1200
+  ) {
     if (!initializeAudio()) return null;
 
     const length = audioContext.sampleRate * 2;
+
     const buffer = audioContext.createBuffer(
       1,
       length,
@@ -435,6 +452,7 @@
 
     if (type === "alert") {
       tone(880, 0.35, 0.045);
+
       setTimeout(() => tone(660, 0.4, 0.035), 400);
     }
 
@@ -546,7 +564,10 @@
 
     const playPromise = narrationAudio.play();
 
-    if (playPromise && typeof playPromise.catch === "function") {
+    if (
+      playPromise &&
+      typeof playPromise.catch === "function"
+    ) {
       playPromise.catch(error => {
         if (requestId !== narrationRequestId) return;
 
@@ -623,11 +644,17 @@
         <div class="iso-water water-one"><span></span></div>
         <div class="iso-water water-two"><span></span></div>
 
-        <div class="iso-coordination coord-district" data-network="district">
+        <div
+          class="iso-coordination coord-district"
+          data-network="district"
+        >
           <span>KOORDINATOR KECAMATAN</span>
         </div>
 
-        <div class="iso-coordination coord-village" data-network="village">
+        <div
+          class="iso-coordination coord-village"
+          data-network="village"
+        >
           <span>GUGUS RELAWAN DESA</span>
         </div>
 
@@ -641,6 +668,132 @@
 
         <div class="iso-relay relay-three" data-network="hamlet">
           RELAWAN DUSUN C
+        </div>
+
+        <div
+          id="unitHamlet"
+          class="sagara-response-unit"
+          aria-label="Pergerakan Gugus Dusun"
+          style="
+            position:absolute;
+            left:0;
+            top:0;
+            z-index:35;
+            display:none;
+            width:34px;
+            height:34px;
+            border-radius:50%;
+            background:#2d9b70;
+            border:2px solid #eafff5;
+            color:white;
+            font-size:12px;
+            font-weight:800;
+            align-items:center;
+            justify-content:center;
+            transform:translate(-50%,-50%);
+            box-shadow:0 3px 12px #0008;
+          "
+        >
+          D
+          <span style="
+            position:absolute;
+            top:35px;
+            left:50%;
+            transform:translateX(-50%);
+            white-space:nowrap;
+            background:#10251f;
+            color:white;
+            padding:4px 7px;
+            border-radius:4px;
+            font-size:8px;
+            font-weight:700;
+          ">
+            GUGUS DUSUN
+          </span>
+        </div>
+
+        <div
+          id="unitVillage"
+          class="sagara-response-unit"
+          aria-label="Pergerakan Gugus Desa"
+          style="
+            position:absolute;
+            left:0;
+            top:0;
+            z-index:36;
+            display:none;
+            width:34px;
+            height:34px;
+            border-radius:50%;
+            background:#347fc1;
+            border:2px solid #eaf5ff;
+            color:white;
+            font-size:12px;
+            font-weight:800;
+            align-items:center;
+            justify-content:center;
+            transform:translate(-50%,-50%);
+            box-shadow:0 3px 12px #0008;
+          "
+        >
+          D
+          <span style="
+            position:absolute;
+            top:35px;
+            left:50%;
+            transform:translateX(-50%);
+            white-space:nowrap;
+            background:#14263a;
+            color:white;
+            padding:4px 7px;
+            border-radius:4px;
+            font-size:8px;
+            font-weight:700;
+          ">
+            GUGUS DESA
+          </span>
+        </div>
+
+        <div
+          id="unitDistrict"
+          class="sagara-response-unit"
+          aria-label="Pergerakan Gugus Kecamatan"
+          style="
+            position:absolute;
+            left:0;
+            top:0;
+            z-index:37;
+            display:none;
+            width:34px;
+            height:34px;
+            border-radius:50%;
+            background:#bd8b42;
+            border:2px solid #fff3d9;
+            color:white;
+            font-size:12px;
+            font-weight:800;
+            align-items:center;
+            justify-content:center;
+            transform:translate(-50%,-50%);
+            box-shadow:0 3px 12px #0008;
+          "
+        >
+          K
+          <span style="
+            position:absolute;
+            top:35px;
+            left:50%;
+            transform:translateX(-50%);
+            white-space:nowrap;
+            background:#382b18;
+            color:white;
+            padding:4px 7px;
+            border-radius:4px;
+            font-size:8px;
+            font-weight:700;
+          ">
+            GUGUS KECAMATAN
+          </span>
         </div>
 
         <div class="iso-fire" id="isoFire">
@@ -658,7 +811,49 @@
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           aria-hidden="true"
+          style="
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            z-index:24;
+            overflow:visible;
+            pointer-events:none;
+          "
         >
+          <polyline
+            id="routeHamlet"
+            points=""
+            fill="none"
+            stroke="#2d9b70"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-dasharray="2 2"
+          />
+
+          <polyline
+            id="routeVillage"
+            points=""
+            fill="none"
+            stroke="#347fc1"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-dasharray="2 2"
+          />
+
+          <polyline
+            id="routeDistrict"
+            points=""
+            fill="none"
+            stroke="#bd8b42"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-dasharray="2 2"
+          />
+
           <polyline
             id="vehicleRouteLine"
             points=""
@@ -686,14 +881,22 @@
           ZONA C
         </button>
 
-        <div class="iso-truck truck-one" id="isoTruckOne" aria-label="Mobil pemadam kebakaran utama">
+        <div
+          class="iso-truck truck-one"
+          id="isoTruckOne"
+          aria-label="Mobil pemadam kebakaran utama"
+        >
           <span class="truck-tank"></span>
           <span class="truck-cabin"></span>
           <span class="truck-wheel wheel-one"></span>
           <span class="truck-wheel wheel-two"></span>
         </div>
 
-        <div class="iso-truck truck-two" id="isoTruckTwo" aria-label="Mobil pendukung pemadam kebakaran">
+        <div
+          class="iso-truck truck-two"
+          id="isoTruckTwo"
+          aria-label="Mobil pendukung pemadam kebakaran"
+        >
           <span class="truck-tank"></span>
           <span class="truck-cabin"></span>
           <span class="truck-wheel wheel-one"></span>
@@ -767,6 +970,26 @@
     element.style.top = y + "%";
   }
 
+  function moveTruck(truck, point, angle = 0, offset = 0) {
+    if (!truck) return;
+
+    const x = point[0] + offset;
+    const y = point[1] + offset * 0.45;
+
+    truck.style.left = x + "%";
+    truck.style.top = y + "%";
+
+    truck.style.transform =
+      `translate(-50%, -50%) rotate(${angle}deg)`;
+  }
+
+  function moveUnit(unit, point) {
+    if (!unit) return;
+
+    unit.style.left = point[0] + "%";
+    unit.style.top = point[1] + "%";
+  }
+
   function renderRoute(route) {
     const line = $("#vehicleRouteLine");
 
@@ -778,13 +1001,30 @@
     );
   }
 
+  function renderVolunteerRoute(id, route) {
+    const line = $("#" + id);
+
+    if (!line || !route) return;
+
+    line.setAttribute(
+      "points",
+      route.map(point => point.join(",")).join(" ")
+    );
+  }
+
   function interpolateRoute(route, progress) {
+    if (!route || route.length < 2) return [0, 0];
+
     if (progress <= 0) return route[0];
     if (progress >= 1) return route[route.length - 1];
 
     const segments = route.length - 1;
     const scaled = progress * segments;
-    const index = Math.min(Math.floor(scaled), segments - 1);
+    const index = Math.min(
+      Math.floor(scaled),
+      segments - 1
+    );
+
     const local = scaled - index;
 
     const start = route[index];
@@ -798,6 +1038,7 @@
 
   function routeAngle(route, progress) {
     const p1 = interpolateRoute(route, progress);
+
     const p2 = interpolateRoute(
       route,
       Math.min(1, progress + 0.01)
@@ -809,25 +1050,132 @@
     ) * 180 / Math.PI;
   }
 
-    function moveTruck(truck, point, angle, offset = 0) {
-    if (!truck) return;
+  function makeVolunteerRoute(start, end, bend = 0) {
+    const middleX = (start[0] + end[0]) / 2 + bend;
+    const middleY = (start[1] + end[1]) / 2;
 
-    const x = point[0] + offset;
-    const y = point[1] + offset * 0.45;
-
-    truck.style.left = x + "%";
-    truck.style.top = y + "%";
-
-    truck.style.transform =
-      `translate(-50%, -50%) rotate(${angle}deg)`;
+    return [
+      start,
+      [middleX, start[1]],
+      [middleX, middleY],
+      [end[0], middleY],
+      end
+    ];
   }
 
+  function getVolunteerTargets(selected) {
+    const fireX = selected.x;
+    const fireY = selected.y;
+
+    return {
+      hamlet: [
+        clamp(fireX - 7, 8, 92),
+        clamp(fireY + 9, 10, 88)
+      ],
+
+      village: [
+        clamp(fireX + 8, 8, 92),
+        clamp(fireY + 8, 10, 88)
+      ],
+
+      district: [
+        clamp(fireX + 12, 8, 92),
+        clamp(fireY - 10, 10, 88)
+      ]
+    };
+  }
+
+  /* =========================================
+     ANIMATION ENGINE
+  ========================================= */
+
   function cancelVehicleAnimation() {
-    if (vehicleAnimation) {
+    if (vehicleAnimation !== null) {
       cancelAnimationFrame(vehicleAnimation);
       vehicleAnimation = null;
     }
   }
+
+  function runMovement(tasks) {
+    cancelVehicleAnimation();
+
+    if (!tasks.length) return;
+
+    if (reducedMotion) {
+      tasks.forEach(task => {
+        const point = task.route[task.route.length - 1];
+
+        if (task.type === "truck") {
+          moveTruck(
+            task.element,
+            point,
+            routeAngle(task.route, 1),
+            task.offset || 0
+          );
+        } else {
+          moveUnit(task.element, point);
+        }
+      });
+
+      return;
+    }
+
+    const startTime = performance.now();
+
+    function animate(now) {
+      let unfinished = false;
+
+      tasks.forEach(task => {
+        const elapsed = now - startTime - (task.delay || 0);
+
+        if (elapsed < 0) {
+          unfinished = true;
+          return;
+        }
+
+        const progress = clamp(
+          elapsed / task.duration,
+          0,
+          1
+        );
+
+        const eased = 1 - Math.pow(1 - progress, 2);
+
+        const point = interpolateRoute(task.route, eased);
+
+        if (task.type === "truck") {
+          moveTruck(
+            task.element,
+            point,
+            routeAngle(task.route, eased),
+            task.offset || 0
+          );
+        } else {
+          moveUnit(task.element, point);
+        }
+
+        if (progress < 1) {
+          unfinished = true;
+        }
+      });
+
+      if (unfinished) {
+        vehicleAnimation = requestAnimationFrame(animate);
+      } else {
+        vehicleAnimation = null;
+
+        $$(".iso-truck").forEach(truck => {
+          truck.classList.remove("vehicle-moving");
+        });
+      }
+    }
+
+    vehicleAnimation = requestAnimationFrame(animate);
+  }
+
+  /* =========================================
+     VOLUNTEER AND DAMKAR MOVEMENT
+  ========================================= */
 
   function animateVehicles(stepIndex) {
     cancelVehicleAnimation();
@@ -836,75 +1184,163 @@
 
     if (!selected) return;
 
+    const hamlet = $("#unitHamlet");
+    const village = $("#unitVillage");
+    const district = $("#unitDistrict");
+
     const truckOne = $("#isoTruckOne");
     const truckTwo = $("#isoTruckTwo");
 
-    if (!truckOne || !truckTwo) return;
+    const targets = getVolunteerTargets(selected);
+    const origins = selected.origins;
 
-    const route = selected.route;
+    const hamletRoute = makeVolunteerRoute(
+      origins.hamlet,
+      targets.hamlet,
+      activeZone === "B" ? -5 : 5
+    );
 
-    const start = route[0];
-    const end = route[route.length - 1];
+    const villageRoute = makeVolunteerRoute(
+      origins.village,
+      targets.village,
+      activeZone === "C" ? 5 : -5
+    );
 
-    if (stepIndex < 3) {
-      moveTruck(truckOne, start, 0);
-      moveTruck(truckTwo, start, 0, -4);
+    const districtRoute = makeVolunteerRoute(
+      origins.district,
+      targets.district,
+      activeZone === "A" ? 4 : -4
+    );
 
+    const truckRoute = selected.route;
+
+    const truckStart = truckRoute[0];
+    const truckEnd = truckRoute[truckRoute.length - 1];
+
+    const movementTasks = [];
+
+    const units = [
+      hamlet,
+      village,
+      district
+    ];
+
+    units.forEach(unit => {
+      if (unit) unit.style.display = "none";
+    });
+
+    if (truckOne) {
       truckOne.classList.remove("is-visible", "vehicle-moving");
+      moveTruck(truckOne, truckStart, 0);
+    }
+
+    if (truckTwo) {
       truckTwo.classList.remove("is-visible", "vehicle-moving");
-
-      return;
+      moveTruck(truckTwo, truckStart, 0, -4);
     }
 
-    truckOne.classList.add("is-visible", "vehicle-moving");
-    truckTwo.classList.add("is-visible", "vehicle-moving");
+    renderVolunteerRoute("routeHamlet", []);
+    renderVolunteerRoute("routeVillage", []);
+    renderVolunteerRoute("routeDistrict", []);
 
-    if (stepIndex >= 4) {
-      moveTruck(truckOne, end, routeAngle(route, 1));
-      moveTruck(truckTwo, end, routeAngle(route, 1), -4);
+    if (stepIndex >= 1) {
+      hamlet.style.display = "flex";
+      moveUnit(hamlet, origins.hamlet);
 
-      truckOne.classList.remove("vehicle-moving");
-      truckTwo.classList.remove("vehicle-moving");
+      renderVolunteerRoute("routeHamlet", hamletRoute);
 
-      return;
-    }
-
-    const duration = reducedMotion ? 0 : 6500;
-    const startTime = performance.now();
-
-    function animate(now) {
-      if (!activeZone || !zones[activeZone]) return;
-
-      const elapsed = now - startTime;
-      const progress = duration === 0
-        ? 1
-        : clamp(elapsed / duration, 0, 1);
-
-      const eased = 1 - Math.pow(1 - progress, 2);
-
-      const point = interpolateRoute(route, eased);
-      const angle = routeAngle(route, eased);
-
-      moveTruck(truckOne, point, angle);
-
-      moveTruck(
-        truckTwo,
-        interpolateRoute(route, Math.max(0, eased - 0.07)),
-        angle,
-        -4
-      );
-
-      if (progress < 1) {
-        vehicleAnimation = requestAnimationFrame(animate);
+      if (stepIndex === 1) {
+        movementTasks.push({
+          element: hamlet,
+          route: hamletRoute,
+          duration: 2600,
+          type: "unit"
+        });
       } else {
-        vehicleAnimation = null;
-
-        truckOne.classList.remove("vehicle-moving");
-        truckTwo.classList.remove("vehicle-moving");
+        moveUnit(hamlet, targets.hamlet);
       }
     }
 
-    vehicleAnimation = requestAnimationFrame(animate);
+    if (stepIndex >= 2) {
+      village.style.display = "flex";
+      moveUnit(village, origins.village);
+
+      renderVolunteerRoute("routeVillage", villageRoute);
+
+      if (stepIndex === 2) {
+        movementTasks.push({
+          element: village,
+          route: villageRoute,
+          duration: 2800,
+          type: "unit"
+        });
+      } else {
+        moveUnit(village, targets.village);
+      }
+    }
+
+    if (stepIndex >= 3) {
+      district.style.display = "flex";
+      moveUnit(district, origins.district);
+
+      renderVolunteerRoute("routeDistrict", districtRoute);
+
+      if (stepIndex === 3) {
+        movementTasks.push({
+          element: district,
+          route: districtRoute,
+          duration: 3000,
+          type: "unit"
+        });
+      } else {
+        moveUnit(district, targets.district);
+      }
+    }
+
+    if (stepIndex >= 4) {
+      truckOne?.classList.add("is-visible", "vehicle-moving");
+      truckTwo?.classList.add("is-visible", "vehicle-moving");
+
+      renderRoute(truckRoute);
+
+      if (stepIndex === 4) {
+        movementTasks.push({
+          element: truckOne,
+          route: truckRoute,
+          duration: 5600,
+          type: "truck"
+        });
+
+        movementTasks.push({
+          element: truckTwo,
+          route: truckRoute,
+          duration: 5600,
+          delay: 650,
+          offset: -4,
+          type: "truck"
+        });
+      } else {
+        moveTruck(
+          truckOne,
+          truckEnd,
+          routeAngle(truckRoute, 1)
+        );
+
+        moveTruck(
+          truckTwo,
+          truckEnd,
+          routeAngle(truckRoute, 1),
+          -4
+        );
+
+        truckOne?.classList.remove("vehicle-moving");
+        truckTwo?.classList.remove("vehicle-moving");
+      }
+    } else {
+      renderRoute([]);
+    }
+
+    runMovement(movementTasks);
   }
 
   /* =========================================
@@ -927,9 +1363,14 @@
     });
 
     position($("#isoFire"), selected.x, selected.y);
-    position($("#isoWater"), selected.x + 4, selected.y + 4);
 
-    renderRoute(selected.route);
+    position(
+      $("#isoWater"),
+      selected.x + 4,
+      selected.y + 4
+    );
+
+    position($("#isoRoute"), selected.x, selected.y);
 
     const label = $("#isoEventLabel");
 
@@ -967,10 +1408,9 @@
 
   function updateCoordination(index) {
     const network = {
-      district: index >= 1 && index <= 5,
-      village: index >= 2 && index <= 5,
-      hamlet: index >= 2 && index <= 5,
-      damkar: index >= 3 && index <= 4
+      district: index >= 3,
+      village: index >= 2,
+      hamlet: index >= 1
     };
 
     $$("[data-network]").forEach(element => {
@@ -979,6 +1419,23 @@
       element.classList.toggle(
         "coordination-active",
         Boolean(network[type])
+      );
+    });
+
+    const truckOne = $("#isoTruckOne");
+    const truckTwo = $("#isoTruckTwo");
+
+    [truckOne, truckTwo].forEach(truck => {
+      if (!truck) return;
+
+      truck.classList.toggle(
+        "damkar-en-route",
+        index === 3
+      );
+
+      truck.classList.toggle(
+        "damkar-arrived",
+        index >= 4
       );
     });
   }
@@ -1036,7 +1493,11 @@
      SIMULATION STEP
   ========================================= */
 
-  function goToStep(index, silent = false, onNarrationEnd = null) {
+  function goToStep(
+    index,
+    silent = false,
+    onNarrationEnd = null
+  ) {
     if (!activeZone) return;
 
     currentStep = clamp(index, 0, TOTAL_STEPS - 1);
@@ -1053,37 +1514,44 @@
     const fire = $("#isoFire");
     const water = $("#isoWater");
 
-    fire?.classList.toggle(
-      "visible",
-      currentStep >= 0 && currentStep <= 4
-    );
+    fire?.classList.add("visible");
+
+    if (fire) {
+      fire.style.transformOrigin = "center bottom";
+
+      const fireScale = [
+        0.72,
+        0.85,
+        1,
+        1,
+        0.88,
+        0.72
+      ][currentStep];
+
+      fire.style.transform = `scale(${fireScale})`;
+    }
 
     water?.classList.toggle(
       "visible",
-      currentStep === 4
+      currentStep >= 4
     );
 
     water?.classList.toggle(
       "active",
-      currentStep === 4
+      currentStep >= 4
     );
 
     const route = $("#isoRoute");
 
     route?.classList.toggle(
       "route-active",
-      currentStep >= 3
+      currentStep >= 1
     );
 
     const eventLabel = $("#isoEventLabel");
 
     if (eventLabel) {
       eventLabel.textContent = step.title;
-    }
-
-    if (currentStep === 5) {
-      fire?.classList.remove("visible");
-      water?.classList.remove("visible", "active");
     }
 
     if (!silent) {
@@ -1099,7 +1567,10 @@
   ========================================= */
 
   function nextStep() {
-    if (!activeZone || currentStep >= TOTAL_STEPS - 1) {
+    if (
+      !activeZone ||
+      currentStep >= TOTAL_STEPS - 1
+    ) {
       return;
     }
 
@@ -1123,7 +1594,7 @@
   ========================================= */
 
   function stopAutoplay() {
-    if (autoplayTimer) {
+    if (autoplayTimer !== null) {
       clearTimeout(autoplayTimer);
     }
 
@@ -1139,12 +1610,14 @@
   function playNextAutomatically() {
     if (autoplayTimer === null) return;
 
-    if (!activeZone || currentStep >= TOTAL_STEPS - 1) {
+    if (
+      !activeZone ||
+      currentStep >= TOTAL_STEPS - 1
+    ) {
       stopAutoplay();
       return;
     }
 
-    // Tunggu 900 ms setelah narasi benar-benar selesai.
     autoplayTimer = setTimeout(() => {
       if (autoplayTimer === null) return;
 
@@ -1188,7 +1661,7 @@
 
   autoButton?.addEventListener("click", toggleAutoplay);
 
-    /* =========================================
+  /* =========================================
      RESET SIMULATION
   ========================================= */
 
@@ -1250,10 +1723,32 @@
     $("#isoWater")?.classList.remove("visible", "active");
     $("#isoRoute")?.classList.remove("route-active");
 
-    $("#vehicleRouteLine")?.setAttribute("points", "");
+    const fire = $("#isoFire");
+
+    if (fire) {
+      fire.style.transform = "";
+    }
+
+    [
+      "routeHamlet",
+      "routeVillage",
+      "routeDistrict",
+      "vehicleRouteLine"
+    ].forEach(id => {
+      $("#" + id)?.setAttribute("points", "");
+    });
+
+    $$(".sagara-response-unit").forEach(unit => {
+      unit.style.display = "none";
+    });
 
     $$(".iso-truck").forEach(truck => {
-      truck.classList.remove("is-visible", "vehicle-moving");
+      truck.classList.remove(
+        "is-visible",
+        "vehicle-moving",
+        "damkar-en-route",
+        "damkar-arrived"
+      );
     });
 
     const label = $("#isoEventLabel");
@@ -1271,8 +1766,10 @@
 
   if (map && mapStage) {
     let dragging = false;
+
     let startX = 0;
     let startY = 0;
+
     let originX = 0;
     let originY = 0;
 
@@ -1318,10 +1815,6 @@
      ARCHIVE / DOCUMENTATION GALLERY
   ========================================= */
 
-  /* =========================================
-     SAGARA — DOKUMENTASI KELOMPOK 4
-  ========================================= */
-
   (() => {
     const archive = document.getElementById("sagaraArchive");
     const folder = document.getElementById("archiveFolderBtn");
@@ -1331,15 +1824,27 @@
     const caption = document.getElementById("lightboxCaption");
     const closeFolderButton = document.getElementById("archiveCloseBtn");
 
-    if (!archive || !folder || !gallery || !lightbox || !imageView) {
-      console.error("SAGARA Archive: elemen dokumentasi tidak ditemukan.");
+    if (
+      !archive ||
+      !folder ||
+      !gallery ||
+      !lightbox ||
+      !imageView
+    ) {
+      console.error(
+        "SAGARA Archive: elemen dokumentasi tidak ditemukan."
+      );
+
       return;
     }
 
-    const photos = [...gallery.querySelectorAll(".archive-photo")];
+    const photos = [
+      ...gallery.querySelectorAll(".archive-photo")
+    ];
+
     const closeButton = lightbox.querySelector(".lightbox-dismiss");
-    const previousButton = lightbox.querySelector(".lightbox-prev");
-    const nextButton = lightbox.querySelector(".lightbox-next");
+    const previousPhotoButton = lightbox.querySelector(".lightbox-prev");
+    const nextPhotoButton = lightbox.querySelector(".lightbox-next");
 
     let currentIndex = 0;
     let previousFocus = null;
@@ -1386,7 +1891,10 @@
 
       imageView.removeAttribute("src");
 
-      if (previousFocus && document.contains(previousFocus)) {
+      if (
+        previousFocus &&
+        document.contains(previousFocus)
+      ) {
         previousFocus.focus();
       }
     }
@@ -1420,7 +1928,10 @@
 
       if (!thumbnail) return;
 
-      if (!thumbnail.complete || thumbnail.naturalWidth === 0) {
+      if (
+        !thumbnail.complete ||
+        thumbnail.naturalWidth === 0
+      ) {
         console.error(
           "Foto tidak ditemukan:",
           thumbnail.getAttribute("src")
@@ -1431,8 +1942,11 @@
 
       previousFocus = photo;
 
-      imageView.src = thumbnail.currentSrc || thumbnail.src;
-      imageView.alt = thumbnail.alt || "Dokumentasi Kelompok 4";
+      imageView.src =
+        thumbnail.currentSrc || thumbnail.src;
+
+      imageView.alt =
+        thumbnail.alt || "Dokumentasi Kelompok 4";
 
       if (caption) {
         caption.textContent =
@@ -1457,7 +1971,10 @@
       }
     });
 
-    closeFolderButton?.addEventListener("click", closeFolder);
+    closeFolderButton?.addEventListener(
+      "click",
+      closeFolder
+    );
 
     photos.forEach((photo, index) => {
       photo.addEventListener("click", () => {
@@ -1465,13 +1982,16 @@
       });
     });
 
-    closeButton?.addEventListener("click", closeLightbox);
+    closeButton?.addEventListener(
+      "click",
+      closeLightbox
+    );
 
-    previousButton?.addEventListener("click", () => {
+    previousPhotoButton?.addEventListener("click", () => {
       showPhoto(currentIndex - 1);
     });
 
-    nextButton?.addEventListener("click", () => {
+    nextPhotoButton?.addEventListener("click", () => {
       showPhoto(currentIndex + 1);
     });
 
@@ -1484,8 +2004,14 @@
     document.addEventListener("keydown", event => {
       if (lightbox.classList.contains("is-visible")) {
         if (event.key === "Escape") closeLightbox();
-        if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
-        if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
+
+        if (event.key === "ArrowLeft") {
+          showPhoto(currentIndex - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+          showPhoto(currentIndex + 1);
+        }
       } else if (
         event.key === "Escape" &&
         archive.classList.contains("is-open")
@@ -1494,8 +2020,8 @@
       }
     });
 
-    // Kondisi awal
     archive.classList.remove("is-open");
+
     gallery.setAttribute("aria-hidden", "true");
     folder.setAttribute("aria-expanded", "false");
 
@@ -1508,6 +2034,10 @@
     }
   })();
 
+  /* =========================================
+     PAGE VISIBILITY
+  ========================================= */
+
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       stopAutoplay();
@@ -1517,6 +2047,10 @@
   });
 
   window.addEventListener("resize", applyCamera);
+
+  /* =========================================
+     INITIALIZATION
+  ========================================= */
 
   setTheme("night");
   resetSimulation();
